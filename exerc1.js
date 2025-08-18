@@ -5,7 +5,7 @@ const PORT = 8081;
 app.get("/calculadora/:operacao", (req, res)=>{
     try {
         let {numUm, numDois} = req.query;
-        operacao = req.params;
+        let operacao = req.params.operacao;
         numUm = parseFloat(numUm);
         numDois = parseFloat(numDois);
         if (numUm == undefined || numDois == undefined || operacao == undefined || isNaN(numUm) || isNaN(numDois)){
@@ -28,18 +28,6 @@ app.get("/calculadora/:operacao", (req, res)=>{
         res.status(500).send(`Erro ao processar a requisição!`)
     }
 })
-
-function removeAcento (text)
-{       
-    text = text.toLowerCase();                                                         
-    text = text.replace(new RegExp('[ÁÀÂÃ]','gi'), 'a');
-    text = text.replace(new RegExp('[ÉÈÊ]','gi'), 'e');
-    text = text.replace(new RegExp('[ÍÌÎ]','gi'), 'i');
-    text = text.replace(new RegExp('[ÓÒÔÕ]','gi'), 'o');
-    text = text.replace(new RegExp('[ÚÙÛ]','gi'), 'u');
-    text = text.replace(new RegExp('[Ç]','gi'), 'c');
-    return text;                 
-}
 
 app.listen(PORT, ()=>{ //função de call back retorna um valor para outra função
     console.log(`Servidor está rodando em http:localhost:${PORT}`)
