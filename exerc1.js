@@ -8,7 +8,7 @@ app.get("/calculadora/:operacao/:numUm/:numDois", (req, res)=>{
         operacao = removeAcento(operacao)
         numUm = parseFloat(numUm);
         numDois = parseFloat(numDois);
-        if (numUm == undefined || numDois == undefined || operacao == undefined || isNaN(numUm) || isNaN(numDois), !isNaN(operacao)){
+        if (numUm == undefined || numDois == undefined || operacao == undefined || isNaN(numUm) || isNaN(numDois) || !isNaN(operacao)){
             return res.status(400).send("Os parâmetros de operação e de números, que devem ser números, são obrigatórios");
         } else if (operacao == "soma") {
             return res.status(200).send(`Sua soma foi bem sucedida, resultando em ${numUm+numDois}.`)
