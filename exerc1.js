@@ -6,7 +6,7 @@ app.get("/saudacao/:nome", (req, res) => {
     try {
         const nome = req.params.nome;
         const horario = parseInt(req.query);
-        if (!isNaN(nome)) {
+        if (!isNaN(nome) || nome == undefined) {
             return res.status(400).send("Você deve inserir um nome, com apenas letras, para utilizar essa aplicação;")
         } else if (horario >= 0 && horario <= 4) {
             return res.status(200).send(`Boa madrugada, ${nome}!`)
