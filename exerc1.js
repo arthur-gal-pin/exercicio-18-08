@@ -2,23 +2,23 @@ const express = require('express');
 const app = express();
 const PORT = 8081;
 
-app.get("/ano/:ano", (req, res) => {
+app.get("/saudacao/:nome", (req, res) => {
     try {
-        const ano = req.params.ano;
-        if (ano >= 2024) {
-            if (Number.isInteger((ano - 2024) / 4)) {
-                return res.status(200).send(`O ano ${ano} é bissexto.`);
-            } else {
-                return res.status(200).send(`O ano ${ano} não é bissexto.`);
-            }
-        } else if (ano < 2024) {
-            if (Number.isInteger((2024 - ano) / 4)) {
-                return res.status(200).send(`O ano ${ano} é bissexto.`);
-            } else {
-                return res.status(200).send(`O ano ${ano} não é bissexto.`);
-            }
+        const nome = req.params.nome;
+        const horario = parseInt(req.query);
+        if (!isNaN(nome)) {
+            return res.status(400).send("Você deve inserir um nome, com apenas letras, para utilizar essa aplicação;")
+        } else if (horario >= 0 && horario <= 4) {
+            return res.status(200).send(`Boa madrugada, ${nome}!`)
+        } else if (horario >= 5 && horario <= 11) {
+            return res.status(200).send(`Bom dia, ${nome}!`)
+        } else if (horario >= 12 && horario <= 17) {
+            return res.status(200).send(`Boa tarde, ${nome}!`)
+        } else if (horario >= 18 && horario <= 23) {
+            return res.status(200).send(`Boa noite, ${nome}!`)
+        } else {
+            return res.status(400).send(`Você deve inserir um número entre 0 e 23.`)
         }
-
 
     } catch (error) {
         console.error(`Erro ao fazer a requisição do servidor.`)
