@@ -2,9 +2,9 @@ const express = require('express');
 const app = express();
 const PORT = 8081;
 
-app.get("/calculadora/:operacao/:numUm/:numDois", (req, res)=>{
+app.get("/calculadora/", (req, res)=>{
     try {
-        let {operacao, numUm, numDois} = req.params;
+        let {operacao, numUm, numDois} = req.query;
         operacao = removeAcento(operacao)
         numUm = parseFloat(numUm);
         numDois = parseFloat(numDois);
