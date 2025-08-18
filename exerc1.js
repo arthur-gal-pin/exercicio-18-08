@@ -2,13 +2,13 @@ const express = require('express');
 const app = express();
 const PORT = 8081;
 
-app.get("/calculadora/:operacao/:numUm/:numDois", (req, res)=>{
+app.get("/calculadora/:operacao", (req, res)=>{
     try {
-        let {operacao, numUm, numDois} = req.params;
-        operacao = removeAcento(operacao)
+        let {numUm, numDois} = req.query;
+        operacao = req.params;
         numUm = parseFloat(numUm);
         numDois = parseFloat(numDois);
-        if (numUm == undefined || numDois == undefined || operacao == undefined || isNaN(numUm) || isNaN(numDois), !isNaN(operacao)){
+        if (numUm == undefined || numDois == undefined || operacao == undefined || isNaN(numUm) || isNaN(numDois)){
             return res.status(400).send("Os parâmetros de operação e de números, que devem ser números, são obrigatórios");
         } else if (operacao == "soma") {
             return res.status(200).send(`Sua soma foi bem sucedida, resultando em ${numUm+numDois}.`)
