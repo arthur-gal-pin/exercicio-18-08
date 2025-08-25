@@ -4,18 +4,22 @@ const PORT = 8081;
 
 app.get("/imc/", (req, res) => {
     try {
-        const peso = req.query.peso;
-        const altura = req.query.altura;
-        let imc = peso / (altura * altura);
+        const peso = parseFloat(req.query.peso);
+        const altura = parseFloat(req.query.altura);
 
-        let classificacao;
-
-        if (imc <= 18.5) { classificacao = `Abaixo do Peso Ideal.`;}
-        else if (imc < 25) { classificacao = `Peso Ideal.`; }
-        else if (imc < 30) { classificacao = `Sobrepeso.`; }
-        else { classificacao = `Obesidade`;}
-
+        if (!peso || !altura || isNaN(peso) || isNaN(altura)) {
+            return res.status(400).send("Erro: informe peso e altura corretamente!");
+        }
         
+        const imc = (peso/(altura*altura));
+        let classific;
+
+        if (imc < 18.5) {classific = "Baixo peso"}
+        else if (imc < 25) {classific = "Peso normal"}
+        else if (imc < 30) {classific = "Sobrepeso"}
+        else {classific = "Obesidade"}
+
+        res.send(`IMC: ${imc.toFixed(2)} - ${classific}`);
 
     } catch (error) {
         console.error(`Erro ao fazer a requisição do servidor.`)
