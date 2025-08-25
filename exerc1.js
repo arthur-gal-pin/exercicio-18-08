@@ -6,13 +6,13 @@ app.get("/ano/:ano", (req, res) => {
     try {
         const ano = req.params.ano;
         if (ano >= 2024) {
-            if (Number.isInteger((ano - 2024) / 4)) {
+            if (((ano - 2024) % 4) === 0) {
                 return res.status(200).send(`O ano ${ano} é bissexto.`);
             } else {
                 return res.status(200).send(`O ano ${ano} não é bissexto.`);
             }
         } else if (ano < 2024) {
-            if (Number.isInteger((2024 - ano) / 4)) {
+            if (((2024 - ano) % 4) === 0) {
                 return res.status(200).send(`O ano ${ano} é bissexto.`);
             } else {
                 return res.status(200).send(`O ano ${ano} não é bissexto.`);
