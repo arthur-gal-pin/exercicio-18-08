@@ -8,21 +8,42 @@ app.get("/calculadora/", (req, res)=>{
         operacao = removeAcento(operacao)
         numUm = parseFloat(numUm);
         numDois = parseFloat(numDois);
-        if (numUm == undefined || numDois == undefined || operacao == undefined || isNaN(numUm) || isNaN(numDois) || !isNaN(operacao)){
+        if (!numUm || !numDois || !operacao || isNaN(numUm) || isNaN(numDois) || !isNaN(operacao)){
             return res.status(400).send("Os parâmetros de operação e de números, que devem ser números, são obrigatórios");
-        } else if (operacao == "soma") {
-            return res.status(200).send(`Sua soma foi bem sucedida, resultando em ${numUm+numDois}.`)
-        } else if (operacao == "subtracao" ) {
-            return res.status(200).send(`Sua subtração foi bem sucedida, resultando em ${numUm-numDois}.`)
-        } else if (operacao == "multiplicacao") {
-            return res.status(200).send(`Sua multiplicação foi bem sucedida, resultando em ${numUm*numDois}.`)
-        } else if (operacao == "divisao"){
-            if (numDois == 0){
-                return res.status(400).send("Não é possível dividir por zero.")
-            } else {
-                return res.status(200).send(`Sua divisão foi bem sucedida, resultando em ${numUm/numDois}.`)
-            }
+        } 
+
+        let resultado;
+        let mensagem;
+
+        switch (operacao) {
+            case "soma":
+                resultado = numUm+numDois;
+                mensagem = `Sua soma foi bem sucedida, resultando em ${resultado}.`;
+                break;
+        
+            case "subtracao":
+                resultado = numUm-numDois;
+                mensagem = `Sua subtração foi bem sucedida, resultando em ${resultado}.`;
+                break;
+
+            case "multiplicacao":
+                resultado = numUm*numDois;
+                mensagem = `Sua multiplicação foi bem sucedida, resultando em ${resultado}.`;
+                break;
+
+            case "divisao":
+                if (numDois == 0){
+                    return res.status(400).send("Não é possível dividir por zero.");
+                }
+                resultado = numUm / numDois;
+                mensagem = `Sua divisão foi bem sucedida, resultando em ${resultado}.`;
+                break;
+            
+            default: 
         }
+
+     return res.status(200).send(mensagem);
+
     } catch (error) {
         console.error(`Erro ao fazer a requisição do servidor.`)
         res.status(500).send(`Erro ao processar a requisição!`)
