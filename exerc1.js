@@ -5,7 +5,9 @@ const PORT = 8081;
 app.get("/ano/:ano", (req, res) => {
     try {
         const ano = req.params.ano;
-        if (ano >= 2024) {
+        if (ano === undefined || ano < 0){
+            return res.status(400).send(`Você deve inserir um NÚMERO maior ou igual a zero`)
+        }else if (ano >= 2024) {
             if (((ano - 2024) % 4) === 0) {
                 return res.status(200).send(`O ano ${ano} é bissexto.`);
             } else {
