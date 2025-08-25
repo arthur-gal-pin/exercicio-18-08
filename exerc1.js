@@ -8,7 +8,7 @@ app.get("/calculadora/", (req, res)=>{
         operacao = removeAcento(operacao)
         numUm = parseFloat(numUm);
         numDois = parseFloat(numDois);
-        if (!numUm || !numDois || !operacao || isNaN(numUm) || isNaN(numDois) || !isNaN(operacao)){
+        if (numUm === undefined || numDois === undefined || operacao === undefined || isNaN(numUm) || isNaN(numDois) || !isNaN(operacao)){
             return res.status(400).send("Os parâmetros de operação e de números, que devem ser números, são obrigatórios");
         } 
 
@@ -39,7 +39,7 @@ app.get("/calculadora/", (req, res)=>{
                 mensagem = `Sua divisão foi bem sucedida, resultando em ${resultado}.`;
                 break;
             
-            default: 
+            default: res.status(400).send(`Você deve inserir apenas as operações de soma, subtração, adição e multiplicação.`)
         }
 
      return res.status(200).send(mensagem);
